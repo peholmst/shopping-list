@@ -1,4 +1,4 @@
-package com.example.shoppinglist;
+package com.example.shoppinglist.ui;
 
 import com.example.shoppinglist.service.ActiveShoppingList;
 import com.vaadin.flow.component.ComponentEffect;

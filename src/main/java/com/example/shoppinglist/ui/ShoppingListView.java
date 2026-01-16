@@ -1,4 +1,4 @@
-package com.example.shoppinglist;
+package com.example.shoppinglist.ui;
 
 import com.example.shoppinglist.service.ShoppingListService;
 import com.vaadin.flow.component.UI;
@@ -7,9 +7,10 @@ import com.vaadin.flow.router.BeforeEvent;
 import com.vaadin.flow.router.HasUrlParameter;
 import com.vaadin.flow.router.Route;
 
+import java.util.Optional;
 import java.util.UUID;
 
-@Route("shopping-list")
+@Route("")
 class ShoppingListView extends Main implements HasUrlParameter<String> {
 
     private final ShoppingListService service;
@@ -22,14 +23,21 @@ class ShoppingListView extends Main implements HasUrlParameter<String> {
 
     @Override
     public void setParameter(BeforeEvent beforeEvent, String shoppingListId) {
-        var id = UUID.fromString(shoppingListId);
-        service.findByPublicId(id).ifPresentOrElse(
+        parseShoppingListId(shoppingListId).flatMap(service::findByPublicId).ifPresentOrElse(
                 shoppingList -> {
                     removeAll();
                     add(new ShoppingListComponent(shoppingList));
                 },
-                StartView::navigateToStartView
+                () -> beforeEvent.forwardTo(StartView.class)
         );
+    }
+
+    private Optional<UUID> parseShoppingListId(String shoppingListId) {
+        try {
+            return Optional.of(UUID.fromString(shoppingListId));
+        } catch (IllegalArgumentException e) {
+            return Optional.empty();
+        }
     }
 
     public static void navigateToShoppingListView(UUID shoppingListId) {

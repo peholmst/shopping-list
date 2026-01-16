@@ -1,4 +1,4 @@
-package com.example.shoppinglist;
+package com.example.shoppinglist.ui;
 
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.ComponentEffect;
@@ -10,7 +10,7 @@ import com.vaadin.signals.Signal;
 
 import java.util.List;
 
-public final class CustomBindingUtils {
+final class CustomBindingUtils {
 
     private CustomBindingUtils() {
     }

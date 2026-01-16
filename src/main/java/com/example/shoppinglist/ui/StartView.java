@@ -1,7 +1,6 @@
-package com.example.shoppinglist;
+package com.example.shoppinglist.ui;
 
 import com.example.shoppinglist.service.ShoppingListService;
-import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.Main;
 import com.vaadin.flow.component.textfield.TextField;
@@ -30,9 +29,5 @@ class StartView extends Main {
     private void createShoppingList(String title) {
         var publicId = service.create(title).publicId();
         ShoppingListView.navigateToShoppingListView(publicId);
-    }
-
-    public static void navigateToStartView() {
-        UI.getCurrent().navigate(StartView.class);
     }
 }
