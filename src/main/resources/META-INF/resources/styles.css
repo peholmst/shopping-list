@@ -1,1 +1,4 @@
 /* Add your styles here */
+.shopping-list-item.picked vaadin-text-field {
+    text-decoration: line-through;
+}
